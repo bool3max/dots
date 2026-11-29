@@ -1,1 +1,17 @@
-upd.sh
+# Python
+__pycache__/
+*.py[cod]
+
+# Neovim
+lazy-lock.json
+.netrwhist
+*.swp
+*.swo
+*~
+.undodir/
+undo/
+shada/
+
+# Misc
+.DS_Store
+*.log

@@ -25,7 +25,9 @@ output HDMI-A-1 {
     pos 3840 0
 }
 
-for_window [title="Emulator" window_type="utility"] move scratchpad
+# dropdown kitty terminal
+for_window [app_id="dropdown"] floating enable, resize set width 50 ppt height 33 ppt, move position 25 ppt 0 ppt, move scratchpad, scratchpad show
+bindsym Super+t exec swaymsg '[app_id="dropdown"] scratchpad show' || kitty --class dropdown
 
 # import screensharing-related env. vars into the systemd user environment (?)
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
