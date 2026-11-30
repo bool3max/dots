@@ -10,4 +10,4 @@ def handle_result(args, answer, target_window_id, boss):
         return
     pages = float(args[1]) if len(args) > 1 else 0.5   # -0.5 = half page up
     w.start_scroll_animation(w.screen.lines * pages)
-    w.scroll_animation.duration = 0.15                 # seconds
+    w.scroll_animation.duration = 0.3
