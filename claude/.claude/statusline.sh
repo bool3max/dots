@@ -5,6 +5,17 @@ input=$(cat)
 
 dir=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 transcript=$(printf '%s' "$input" | jq -r '.transcript_path // empty')
+ctx=$(printf '%s' "$input" | jq -r '
+  def fmt:
+    if . < 1000 then tostring
+    elif . < 10000 then ((. / 100 | round) / 10 | tostring) + "k"
+    elif . < 1000000 then (. / 1000 | round | tostring) + "k"
+    else ((. / 100000 | round) / 10 | tostring) + "M"
+    end;
+  .context_window
+  | if (.total_input_tokens // 0) > 0 and (.context_window_size // 0) > 0
+    then "\(.total_input_tokens | fmt) / \(.context_window_size | fmt)"
+    else empty end' 2>/dev/null)
 
 # Git branch (short sha when detached)
 branch=
@@ -27,5 +38,6 @@ out=
 if [ -n "$title" ]; then
   [ -n "$out" ] && out+=$(printf ' \033[2m│\033[0m ')
   out+=$(printf '\033[36m %s\033[0m' "$title")
+  [ -n "$ctx" ] && out+=$(printf ' \033[2;36m(%s)\033[0m' "$ctx")
 fi
 printf '%s' "$out"
