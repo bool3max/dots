@@ -34,10 +34,10 @@ if [ -f "$transcript" ]; then
 fi
 
 out=
-[ -n "$branch" ] && out=$(printf '\033[35m %s\033[0m' "$branch")
+[ -n "$branch" ] && out=$(printf '\033[35m\357\204\246 %s\033[0m' "$branch")   # U+F126 fa-code-branch
 if [ -n "$title" ]; then
   [ -n "$out" ] && out+=$(printf ' \033[2m│\033[0m ')
-  out+=$(printf '\033[36m %s\033[0m' "$title")
+  out+=$(printf '\033[36m\356\262\202 %s\033[0m' "$title")                     # U+EC82 cod-claude
   [ -n "$ctx" ] && out+=$(printf ' \033[2;36m(%s)\033[0m' "$ctx")
 fi
 printf '%s' "$out"
