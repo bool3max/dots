@@ -1,0 +1,9 @@
+# Files that stow shouldn't link into the home directory.
+# This replaces stow's default list, so its relevant entries are repeated here.
+^/AGENTS\.md
+^/README.*
+^/LICENSE.*
+\.git
+\.gitignore
+.+~
+\.DS_Store
