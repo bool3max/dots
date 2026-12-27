@@ -12,7 +12,7 @@ input type:keyboard {
     repeat_delay 200
 }
 
-output * background ~/me_wallpapers/me_1.png fill #150524
+output * background ~/me_wallpapers/me_18.png fill #150524
 
 output DP-1 {
     mode 3840x2160@160.001Hz
@@ -28,6 +28,10 @@ output HDMI-A-1 {
 # dropdown kitty terminal
 for_window [app_id="dropdown"] floating enable, resize set width 50 ppt height 33 ppt, move position 25 ppt 0 ppt, move scratchpad, scratchpad show
 bindsym Super+t exec swaymsg '[app_id="dropdown"] scratchpad show' || kitty --class dropdown
+
+# wiremix audio mixer (floating, centered)
+for_window [app_id="wiremix"] floating enable, resize set width 40 ppt height 40 ppt, move position center
+bindsym Super+c exec kitty --class wiremix wiremix
 
 # import screensharing-related env. vars into the systemd user environment (?)
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP

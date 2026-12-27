@@ -115,6 +115,7 @@ vim.keymap.set("n", "<leader>ff", function() FzfLua.files() end)
 
 -- toggle nvim-tree panel
 vim.keymap.set("n", "<leader>t", ":NvimTreeToggle<cr>")
+vim.keymap.set({ "n", "x" }, "<leader>c", '"+', { desc = "Use system clipboard for next op" })
 
 vim.cmd.colorscheme('tokyonight-night')
 -- override CursorLine highlight (the default one in tokyonight-night is too bright against the background)
