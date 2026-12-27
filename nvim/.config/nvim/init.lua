@@ -71,6 +71,9 @@ require("lazy").setup({
             hl.NvimTreeNormal = { fg = c.fg_sidebar, bg = c.bg }
             hl.NvimTreeNormalNC = { fg = c.fg_sidebar, bg = c.bg_dark }
             hl.NvimTreeSignColumn = hl.SignColumn
+            -- git status colors in the tree, for both icons and names
+            hl.NvimTreeGitDirty = { fg = c.yellow }
+            hl.NvimTreeGitNew = { fg = c.green }
         end,
     }},
     "kyazdani42/nvim-web-devicons",
@@ -127,8 +130,11 @@ vim.keymap.set("n", "<leader>sh", ":split<cr>", { desc = "Create horizontal spli
 -- FzfLua file fuzzy finder
 vim.keymap.set("n", "<leader>ff", function() FzfLua.files() end)
 
--- toggle nvim-tree panel
-vim.keymap.set("n", "<leader>t", ":NvimTreeToggle<cr>")
+-- open nvim-tree, jump to it if it's already open, or close it when already in it
+vim.keymap.set("n", "<leader>t", function()
+    local tree = require("nvim-tree.api").tree
+    if tree.is_tree_buf() then tree.close() else tree.open() end
+end, { desc = "Open, focus or close nvim-tree" })
 
 vim.keymap.set({ "n", "x" }, "<leader>c", '"+', { desc = "Use system clipboard for next op" })
 
@@ -229,6 +235,10 @@ require("cinnamon").setup({
 
 require('nvim-tree').setup({
     update_focused_file = {enable = true},
+    -- mark files with unsaved changes, and closed folders that contain them
+    modified = { enable = true, show_on_open_dirs = false },
+    -- color names by git status, in addition to the icons
+    renderer = { highlight_git = "name" },
     on_attach = function (bufnr)
         local tree_api = require("nvim-tree.api") 
 

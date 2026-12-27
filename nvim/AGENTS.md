@@ -8,6 +8,13 @@ This file covers the "make the active window obvious" work. Its counterpart for 
 splits is `kitty/AGENTS.md`, which also explains the `master` / `macos` branch workflow. The
 nvim config is the same on both branches: commit on `master`, then merge into `macos`.
 
+## Discussing features
+
+When nvim features or feature requests come up, look up community plugins online if appropriate,
+instead of relying on memory. Weigh them by whether they're maintained, their stars on the git
+repo, how popular they are with the community in general, their feature set, and how they're
+implemented.
+
 ## Current setup
 
 Everything is in `init.lua`, except for the outline in `lua/active_border.lua`.
@@ -60,6 +67,24 @@ require('active_border').setup({ color = colors.blue, background = colors.bg })
   Keep that check, and add anything new that affects the drawing to the `layout` table.
 - The popups can't be focused, have `zindex = 1` and use `noautocmd`. Code that loops over windows
   should skip popups (`nvim_win_get_config(win).relative ~= ''`).
+
+### File tree (nvim-tree)
+
+- `<leader>t` opens the tree, jumps to it if it's already open, or closes it when already in it.
+- `modified` marks files with unsaved changes with a `●`. Folders only get it while closed.
+- `highlight_git = "name"` colours names by git status. Edited is yellow and new is green, set in
+  `on_highlights` through `NvimTreeGitDirty` and `NvimTreeGitNew`, which also colour the icons.
+  Other statuses use the theme's colours.
+- nvim-tree was compared with neo-tree, snacks, oil.nvim, mini.files and fyler in December 2026 and
+  kept. oil.nvim was suggested as an addition for bulk renames, but not decided.
+
+Ideas not done yet:
+
+- netrw isn't really disabled: the `loaded_netrw` lines run after lazy.nvim's setup, when it's
+  already loaded. They belong at the top of `init.lua`.
+- `renderer.group_empty = true` to show chains of single folders on one line.
+- `view.width = {}` to fit the width to the names.
+- Swap `d` and `D` so that `d` moves files to the trash instead of deleting them.
 
 ## In progress: the filename header
 
