@@ -1,0 +1,12 @@
+# Brief flash on the split that just gained focus, see focus-pulse.slang.
+startgroup
+    animation_start window-focus-in
+    # length of the flash in milliseconds
+    animation_stop 200
+    # fade quickly at first, then tail off
+    animation_curve ease-out
+    animation_step 10
+    # fraction of the foreground colour blended in at the peak (0 = off)
+    var float PULSE_STRENGTH = 0.06
+    shaders focus-pulse
+endgroup
