@@ -5,7 +5,9 @@ startgroup
     # how much colour unfocused splits keep (1 = unchanged, 0 = greyscale)
     var float SATURATION = 1
     # colour blended into unfocused splits, as ordinary 0-255 RGB
-    # black darkens, the theme background (26, 27, 38) only lowers contrast
+    # black darkens, the theme background only lowers contrast
+    # tokyonight_night background (#1a1b26):
+    # var float3 BLEND_COLOR = float3(26, 27, 38)
     var float3 BLEND_COLOR = float3(0, 0, 0)
     # how much of that colour is blended in (0 = none, 1 = nothing else is visible)
     var float BLEND_STRENGTH = 0.5
