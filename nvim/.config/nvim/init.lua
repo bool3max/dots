@@ -58,7 +58,17 @@ require("lazy").setup({
 		config = true,
 	},
     "jeffkreeftmeijer/vim-dim",
-    { "folke/tokyonight.nvim", lazy = false, priority = 1000, opts = {}},
+    { "folke/tokyonight.nvim", lazy = false, priority = 1000, opts = {
+        -- darker background in inactive windows
+        dim_inactive = true,
+        on_highlights = function(hl, c)
+            -- no background of its own, so that it's dimmed along with the window
+            hl.SignColumn = { fg = c.fg_gutter }
+            -- the tree is always dark by default, only dim it when it's inactive
+            hl.NvimTreeNormal = { fg = c.fg_sidebar, bg = c.bg }
+            hl.NvimTreeNormalNC = { fg = c.fg_sidebar, bg = c.bg_dark }
+        end,
+    }},
     "kyazdani42/nvim-web-devicons",
     "nickeb96/fish.vim",
     {
@@ -115,11 +125,28 @@ vim.keymap.set("n", "<leader>ff", function() FzfLua.files() end)
 
 -- toggle nvim-tree panel
 vim.keymap.set("n", "<leader>t", ":NvimTreeToggle<cr>")
+
 vim.keymap.set({ "n", "x" }, "<leader>c", '"+', { desc = "Use system clipboard for next op" })
 
 vim.cmd.colorscheme('tokyonight-night')
 -- override CursorLine highlight (the default one in tokyonight-night is too bright against the background)
 vim.api.nvim_set_hl(0, 'CursorLine', { bg = '#222636' })
+
+-- only show the cursor line in the active window
+vim.api.nvim_create_autocmd('WinLeave', {
+    callback = function()
+        vim.w.had_cursorline = vim.wo.cursorline
+        vim.wo.cursorline = false
+    end,
+})
+vim.api.nvim_create_autocmd('WinEnter', {
+    callback = function()
+        -- a window that was never left before is new, and may have copied the
+        -- disabled setting; popups (e.g. fzf) manage their own cursor line
+        local is_new = vim.w.had_cursorline == nil and vim.fn.win_gettype() ~= 'popup'
+        if vim.w.had_cursorline or is_new then vim.wo.cursorline = true end
+    end,
+})
 
 vim.g.indent_blankline_char = "▏" 
 
