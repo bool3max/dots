@@ -1,4 +1,4 @@
-# Colour filter over unfocused splits, applied to the finished frame, so it
+# Darkens unfocused splits. Applied to the finished frame, so it
 # also covers apps that draw their own background (nvim, pagers) and padding.
 # Uses the focus-highlight shader that ships with kitty.
 startgroup
