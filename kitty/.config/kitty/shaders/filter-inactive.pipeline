@@ -3,13 +3,15 @@ startgroup
     # static effect, redraw only when content or the active window changes
     animation_step 0
     # how much colour unfocused splits keep (1 = unchanged, 0 = greyscale)
-    var float SATURATION = 1
+    var float SATURATION = 0.65
+    # blend toward the background colour of the current kitty theme
+    # (true = follow the theme and ignore BLEND_COLOR, false = use BLEND_COLOR)
+    var bool USE_THEME_BACKGROUND = false
     # colour blended into unfocused splits, as ordinary 0-255 RGB
     # black darkens, the theme background only lowers contrast
     # tokyonight_night background (#1a1b26):
-    # var float3 BLEND_COLOR = float3(26, 27, 38)
     var float3 BLEND_COLOR = float3(0, 0, 0)
     # how much of that colour is blended in (0 = none, 1 = nothing else is visible)
-    var float BLEND_STRENGTH = 0.5
+    var float BLEND_STRENGTH = 0.35
     shaders filter-inactive
 endgroup
