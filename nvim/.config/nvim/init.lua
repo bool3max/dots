@@ -64,9 +64,13 @@ require("lazy").setup({
         on_highlights = function(hl, c)
             -- no background of its own, so that it's dimmed along with the window
             hl.SignColumn = { fg = c.fg_gutter }
+            -- visible lines between windows
+            hl.WinSeparator = { fg = c.fg_gutter, bold = true }
+            hl.NvimTreeWinSeparator = hl.WinSeparator
             -- the tree is always dark by default, only dim it when it's inactive
             hl.NvimTreeNormal = { fg = c.fg_sidebar, bg = c.bg }
             hl.NvimTreeNormalNC = { fg = c.fg_sidebar, bg = c.bg_dark }
+            hl.NvimTreeSignColumn = hl.SignColumn
         end,
     }},
     "kyazdani42/nvim-web-devicons",
@@ -150,16 +154,44 @@ vim.api.nvim_create_autocmd('WinEnter', {
 
 vim.g.indent_blankline_char = "▏" 
 
+-- make the statusline and the window headers stand out from the windows (they're
+-- nearly the same color by default)
+local colors = require('tokyonight.colors').setup({ style = 'night' })
+local lualine_theme = require('lualine.themes.tokyonight-night')
+lualine_theme.normal.c.bg = colors.bg_highlight
+for _, section in pairs(lualine_theme.inactive) do
+    section.bg = colors.bg_highlight
+    section.fg = colors.dark5
+end
+
+-- only show window headers when there are multiple windows, not counting the tree and popups
+local function has_splits()
+    local count = 0
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        local is_popup = vim.api.nvim_win_get_config(win).relative ~= ''
+        local is_tree = vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'NvimTree'
+        if not is_popup and not is_tree then count = count + 1 end
+    end
+    return count > 1
+end
+
 require('lualine').setup({
     options = {
-        theme = 'tokyonight',
-        globalstatus = false,
+        theme = lualine_theme,
+        -- a single statusline for all windows: nvim then separates windows that are
+        -- on top of one another with a line, same as the ones that are side by side
+        globalstatus = true,
+        disabled_filetypes = { winbar = { 'NvimTree' } },
     },
     sections = {
         lualine_c = {{"filename", path = 1}}
     },
-    inactive_sections = {
-        lualine_c = {{"filename", path = 1}}
+    -- header with the filename at the top of each window
+    winbar = {
+        lualine_c = {{"filename", path = 1, cond = has_splits, color = { fg = colors.blue }}}
+    },
+    inactive_winbar = {
+        lualine_c = {{"filename", path = 1, cond = has_splits}}
     },
     tabline = {
         lualine_a = { {"tabs", mode = 2, path = 1} },
@@ -169,6 +201,9 @@ require('lualine').setup({
                      -- similar effect could be achieved with the `disabled_filetypes` option, but this is cleaner
     }, 
 })
+
+-- color the lines around the active window (lua/active_border.lua)
+require('active_border').setup({ color = colors.blue, background = colors.bg })
 
 require("ibl").setup({
     indent = {
