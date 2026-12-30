@@ -32,6 +32,7 @@ bindsym Super+t exec swaymsg '[app_id="dropdown"] scratchpad show' || kitty --cl
 # wiremix audio mixer (floating, centered)
 for_window [app_id="wiremix"] floating enable, resize set width 40 ppt height 40 ppt, move position center
 bindsym Super+c exec kitty --class wiremix wiremix
+bindsym Super+Alt+c exec ~/.scripts/audio-switch
 
 # import screensharing-related env. vars into the systemd user environment (?)
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
